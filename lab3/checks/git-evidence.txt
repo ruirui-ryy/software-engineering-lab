@@ -1,0 +1,73 @@
+origin	https://github.com/ruirui-ryy/software-engineering-lab.git (fetch)
+origin	https://github.com/ruirui-ryy/software-engineering-lab.git (push)
+f480dec perf(lab3): separate discovery reads and verify concurrency and recovery
+20f15a6 feat(lab3): integrate authenticated four-role UI and HTTP verification
+5228326 feat(lab3): implement persistent ticketing domain with transactional tests
+c5dceae docs(lab3): record implementation plan and explicit assumptions
+38d7aa1 chore: preserve lab2 binary artifacts across platforms
+f480decb470b08d5722b2f7af074571c42335237
+38d7aa110c9aa4097cc9aed1925a14f61ed6752d
+lab3/.gitignore
+lab3/README.md
+lab3/UML/01-class.png
+lab3/UML/01-class.puml
+lab3/UML/02-components.png
+lab3/UML/02-components.puml
+lab3/UML/03-event-state.png
+lab3/UML/03-event-state.puml
+lab3/UML/04-registration-state.png
+lab3/UML/04-registration-state.puml
+lab3/UML/05-register-sequence.png
+lab3/UML/05-register-sequence.puml
+lab3/UML/06-cancel-promote-sequence.png
+lab3/UML/06-cancel-promote-sequence.puml
+lab3/UML/07-checkin-sequence.png
+lab3/UML/07-checkin-sequence.puml
+lab3/UML/08-implementation.png
+lab3/UML/08-implementation.puml
+lab3/UML/README.md
+lab3/checks/benchmark-before.json
+lab3/checks/benchmark-http.log
+lab3/checks/benchmark-queue-only.json
+lab3/checks/benchmark.json
+lab3/checks/contact-sheet.png
+lab3/checks/restart.json
+lab3/checks/screenshots/01-login.png
+lab3/checks/screenshots/02-events.png
+lab3/checks/screenshots/03-credential.png
+lab3/checks/screenshots/04-promoted.png
+lab3/checks/screenshots/05-notifications.png
+lab3/checks/screenshots/06-organizer.png
+lab3/checks/screenshots/07-roster.png
+lab3/checks/screenshots/08-review.png
+lab3/checks/screenshots/09-summary.png
+lab3/checks/screenshots/10-logs.png
+lab3/checks/screenshots/11-checkin.png
+lab3/checks/screenshots/12-mobile-checkin.png
+lab3/checks/source-metrics-console.txt
+lab3/checks/source-metrics.json
+lab3/checks/style.txt
+lab3/checks/tests.txt
+lab3/checks/ui-result.json
+lab3/checks/verification.md
+lab3/code/README.md
+lab3/code/requirements.txt
+lab3/code/run.py
+lab3/code/tests/test_http.py
+lab3/code/tests/test_service.py
+lab3/code/ticketing/__init__.py
+lab3/code/ticketing/database.py
+lab3/code/ticketing/seed.py
+lab3/code/ticketing/server.py
+lab3/code/ticketing/service.py
+lab3/code/web/app.js
+lab3/code/web/index.html
+lab3/code/web/style.css
+lab3/planning/ai-log.md
+lab3/planning/plan.md
+lab3/pyproject.toml
+lab3/tools/benchmark.py
+lab3/tools/restart-check.py
+lab3/tools/source-metrics.py
+lab3/tools/ui-check.cjs
+lab3/tools/ui-fixture.py

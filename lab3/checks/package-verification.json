@@ -1,0 +1,16 @@
+{
+  "archive": "实验3_241870077_张辰曦.zip",
+  "sha256": "0fc5cc6f19acb47a5759effc58cb6a94f257e2ede85e0b294467687ac31daaa0",
+  "bytes": 925537,
+  "members": 45,
+  "pdf_pages": 6,
+  "uml_pairs": 8,
+  "extracted_tests": 31,
+  "hashes_verified": true,
+  "excluded": [
+    "runtime database",
+    "caches",
+    "third-party dependencies",
+    "renderers"
+  ]
+}

@@ -1,4 +1,4 @@
 All checks passed!
-13 files already formatted
+16 files already formatted
 Checking formatting...
 All matched files use Prettier code style!
