@@ -13,6 +13,12 @@ STATIC_FILES = {
 }
 
 
+class LocalServer(ThreadingHTTPServer):
+    """Accept a classroom-sized concurrent burst without TCP retry delays."""
+
+    request_queue_size = 128
+
+
 def create_server(service, port=8083):
     """Bind only to loopback; reject cross-origin JSON and DNS rebinding hosts."""
 
@@ -96,4 +102,4 @@ def create_server(service, port=8083):
                 cookie = "session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0"
             self._json(200 if result["ok"] else result.get("status", 400), result, cookie)
 
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return LocalServer(("127.0.0.1", port), Handler)

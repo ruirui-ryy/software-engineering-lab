@@ -12,608 +12,608 @@
   "requests": 100,
   "timing": "同机HTTP客户端开始连接至完整接收并解析JSON，含服务端认证/事务/筛选/序列化；不含浏览器绘制，未预热",
   "success": 100,
-  "success_within_one_second": 73,
-  "p95_seconds": 5.31982,
-  "max_seconds": 6.135599,
+  "success_within_one_second": 100,
+  "p95_seconds": 0.171565,
+  "max_seconds": 0.190965,
   "results": [
     {
       "request": 1,
       "success": true,
-      "seconds": 0.754572,
+      "seconds": 0.155174,
       "within_one_second": true
     },
     {
       "request": 2,
       "success": true,
-      "seconds": 4.417305,
-      "within_one_second": false
+      "seconds": 0.161797,
+      "within_one_second": true
     },
     {
       "request": 3,
       "success": true,
-      "seconds": 5.697341,
-      "within_one_second": false
+      "seconds": 0.165466,
+      "within_one_second": true
     },
     {
       "request": 4,
       "success": true,
-      "seconds": 5.481707,
-      "within_one_second": false
+      "seconds": 0.154129,
+      "within_one_second": true
     },
     {
       "request": 5,
       "success": true,
-      "seconds": 4.052561,
-      "within_one_second": false
+      "seconds": 0.143853,
+      "within_one_second": true
     },
     {
       "request": 6,
       "success": true,
-      "seconds": 5.31982,
-      "within_one_second": false
+      "seconds": 0.132251,
+      "within_one_second": true
     },
     {
       "request": 7,
       "success": true,
-      "seconds": 0.115434,
+      "seconds": 0.138979,
       "within_one_second": true
     },
     {
       "request": 8,
       "success": true,
-      "seconds": 0.057753,
+      "seconds": 0.124726,
       "within_one_second": true
     },
     {
       "request": 9,
       "success": true,
-      "seconds": 6.023522,
-      "within_one_second": false
+      "seconds": 0.148033,
+      "within_one_second": true
     },
     {
       "request": 10,
       "success": true,
-      "seconds": 5.042116,
-      "within_one_second": false
+      "seconds": 0.141265,
+      "within_one_second": true
     },
     {
       "request": 11,
       "success": true,
-      "seconds": 4.85392,
-      "within_one_second": false
+      "seconds": 0.136503,
+      "within_one_second": true
     },
     {
       "request": 12,
       "success": true,
-      "seconds": 5.103809,
-      "within_one_second": false
+      "seconds": 0.167955,
+      "within_one_second": true
     },
     {
       "request": 13,
       "success": true,
-      "seconds": 2.783201,
-      "within_one_second": false
+      "seconds": 0.131,
+      "within_one_second": true
     },
     {
       "request": 14,
       "success": true,
-      "seconds": 0.815442,
+      "seconds": 0.181292,
       "within_one_second": true
     },
     {
       "request": 15,
       "success": true,
-      "seconds": 1.643897,
-      "within_one_second": false
+      "seconds": 0.171565,
+      "within_one_second": true
     },
     {
       "request": 16,
       "success": true,
-      "seconds": 3.689141,
-      "within_one_second": false
+      "seconds": 0.148835,
+      "within_one_second": true
     },
     {
       "request": 17,
       "success": true,
-      "seconds": 6.135599,
-      "within_one_second": false
+      "seconds": 0.136989,
+      "within_one_second": true
     },
     {
       "request": 18,
       "success": true,
-      "seconds": 1.143614,
-      "within_one_second": false
+      "seconds": 0.100086,
+      "within_one_second": true
     },
     {
       "request": 19,
       "success": true,
-      "seconds": 5.621609,
-      "within_one_second": false
+      "seconds": 0.119714,
+      "within_one_second": true
     },
     {
       "request": 20,
       "success": true,
-      "seconds": 3.98571,
-      "within_one_second": false
+      "seconds": 0.159071,
+      "within_one_second": true
     },
     {
       "request": 21,
       "success": true,
-      "seconds": 0.118973,
+      "seconds": 0.133979,
       "within_one_second": true
     },
     {
       "request": 22,
       "success": true,
-      "seconds": 0.125053,
+      "seconds": 0.1399,
       "within_one_second": true
     },
     {
       "request": 23,
       "success": true,
-      "seconds": 0.126016,
+      "seconds": 0.147495,
       "within_one_second": true
     },
     {
       "request": 24,
       "success": true,
-      "seconds": 0.123531,
+      "seconds": 0.190965,
       "within_one_second": true
     },
     {
       "request": 25,
       "success": true,
-      "seconds": 0.123072,
+      "seconds": 0.179052,
       "within_one_second": true
     },
     {
       "request": 26,
       "success": true,
-      "seconds": 0.169685,
+      "seconds": 0.15373,
       "within_one_second": true
     },
     {
       "request": 27,
       "success": true,
-      "seconds": 0.054637,
+      "seconds": 0.135749,
       "within_one_second": true
     },
     {
       "request": 28,
       "success": true,
-      "seconds": 5.294906,
-      "within_one_second": false
+      "seconds": 0.144344,
+      "within_one_second": true
     },
     {
       "request": 29,
       "success": true,
-      "seconds": 0.054057,
+      "seconds": 0.140574,
       "within_one_second": true
     },
     {
       "request": 30,
       "success": true,
-      "seconds": 0.055614,
+      "seconds": 0.180061,
       "within_one_second": true
     },
     {
       "request": 31,
       "success": true,
-      "seconds": 0.054213,
+      "seconds": 0.129042,
       "within_one_second": true
     },
     {
       "request": 32,
       "success": true,
-      "seconds": 0.619637,
+      "seconds": 0.159165,
       "within_one_second": true
     },
     {
       "request": 33,
       "success": true,
-      "seconds": 0.281017,
+      "seconds": 0.13208,
       "within_one_second": true
     },
     {
       "request": 34,
       "success": true,
-      "seconds": 0.055441,
+      "seconds": 0.152675,
       "within_one_second": true
     },
     {
       "request": 35,
       "success": true,
-      "seconds": 0.054183,
+      "seconds": 0.142048,
       "within_one_second": true
     },
     {
       "request": 36,
       "success": true,
-      "seconds": 0.055132,
+      "seconds": 0.14764,
       "within_one_second": true
     },
     {
       "request": 37,
       "success": true,
-      "seconds": 1.475844,
-      "within_one_second": false
+      "seconds": 0.153396,
+      "within_one_second": true
     },
     {
       "request": 38,
       "success": true,
-      "seconds": 0.055515,
+      "seconds": 0.146224,
       "within_one_second": true
     },
     {
       "request": 39,
       "success": true,
-      "seconds": 0.113698,
+      "seconds": 0.122783,
       "within_one_second": true
     },
     {
       "request": 40,
       "success": true,
-      "seconds": 0.281084,
+      "seconds": 0.122257,
       "within_one_second": true
     },
     {
       "request": 41,
       "success": true,
-      "seconds": 0.054536,
+      "seconds": 0.142694,
       "within_one_second": true
     },
     {
       "request": 42,
       "success": true,
-      "seconds": 0.837738,
+      "seconds": 0.140918,
       "within_one_second": true
     },
     {
       "request": 43,
       "success": true,
-      "seconds": 0.05424,
+      "seconds": 0.155408,
       "within_one_second": true
     },
     {
       "request": 44,
       "success": true,
-      "seconds": 0.333674,
+      "seconds": 0.161181,
       "within_one_second": true
     },
     {
       "request": 45,
       "success": true,
-      "seconds": 0.054225,
+      "seconds": 0.166124,
       "within_one_second": true
     },
     {
       "request": 46,
       "success": true,
-      "seconds": 0.055,
+      "seconds": 0.15005,
       "within_one_second": true
     },
     {
       "request": 47,
       "success": true,
-      "seconds": 0.054215,
+      "seconds": 0.169775,
       "within_one_second": true
     },
     {
       "request": 48,
       "success": true,
-      "seconds": 0.336654,
+      "seconds": 0.142021,
       "within_one_second": true
     },
     {
       "request": 49,
       "success": true,
-      "seconds": 0.168083,
+      "seconds": 0.146729,
       "within_one_second": true
     },
     {
       "request": 50,
       "success": true,
-      "seconds": 0.054628,
+      "seconds": 0.177759,
       "within_one_second": true
     },
     {
       "request": 51,
       "success": true,
-      "seconds": 0.273789,
+      "seconds": 0.14539,
       "within_one_second": true
     },
     {
       "request": 52,
       "success": true,
-      "seconds": 0.054737,
+      "seconds": 0.157669,
       "within_one_second": true
     },
     {
       "request": 53,
       "success": true,
-      "seconds": 1.602573,
-      "within_one_second": false
+      "seconds": 0.131789,
+      "within_one_second": true
     },
     {
       "request": 54,
       "success": true,
-      "seconds": 0.055003,
+      "seconds": 0.153345,
       "within_one_second": true
     },
     {
       "request": 55,
       "success": true,
-      "seconds": 1.036369,
-      "within_one_second": false
+      "seconds": 0.140138,
+      "within_one_second": true
     },
     {
       "request": 56,
       "success": true,
-      "seconds": 0.125572,
+      "seconds": 0.152458,
       "within_one_second": true
     },
     {
       "request": 57,
       "success": true,
-      "seconds": 0.124639,
+      "seconds": 0.144009,
       "within_one_second": true
     },
     {
       "request": 58,
       "success": true,
-      "seconds": 0.126841,
+      "seconds": 0.13807,
       "within_one_second": true
     },
     {
       "request": 59,
       "success": true,
-      "seconds": 0.17168,
+      "seconds": 0.142792,
       "within_one_second": true
     },
     {
       "request": 60,
       "success": true,
-      "seconds": 0.055593,
+      "seconds": 0.130664,
       "within_one_second": true
     },
     {
       "request": 61,
       "success": true,
-      "seconds": 3.543836,
-      "within_one_second": false
+      "seconds": 0.131399,
+      "within_one_second": true
     },
     {
       "request": 62,
       "success": true,
-      "seconds": 0.281696,
+      "seconds": 0.149146,
       "within_one_second": true
     },
     {
       "request": 63,
       "success": true,
-      "seconds": 0.054242,
+      "seconds": 0.158413,
       "within_one_second": true
     },
     {
       "request": 64,
       "success": true,
-      "seconds": 0.054395,
+      "seconds": 0.16907,
       "within_one_second": true
     },
     {
       "request": 65,
       "success": true,
-      "seconds": 0.055098,
+      "seconds": 0.155073,
       "within_one_second": true
     },
     {
       "request": 66,
       "success": true,
-      "seconds": 2.781741,
-      "within_one_second": false
+      "seconds": 0.156557,
+      "within_one_second": true
     },
     {
       "request": 67,
       "success": true,
-      "seconds": 0.053323,
+      "seconds": 0.160372,
       "within_one_second": true
     },
     {
       "request": 68,
       "success": true,
-      "seconds": 2.252359,
-      "within_one_second": false
+      "seconds": 0.160108,
+      "within_one_second": true
     },
     {
       "request": 69,
       "success": true,
-      "seconds": 0.054021,
+      "seconds": 0.164787,
       "within_one_second": true
     },
     {
       "request": 70,
       "success": true,
-      "seconds": 0.059392,
+      "seconds": 0.15787,
       "within_one_second": true
     },
     {
       "request": 71,
       "success": true,
-      "seconds": 0.056168,
+      "seconds": 0.15259,
       "within_one_second": true
     },
     {
       "request": 72,
       "success": true,
-      "seconds": 0.171707,
+      "seconds": 0.166378,
       "within_one_second": true
     },
     {
       "request": 73,
       "success": true,
-      "seconds": 0.053668,
+      "seconds": 0.153655,
       "within_one_second": true
     },
     {
       "request": 74,
       "success": true,
-      "seconds": 0.116638,
+      "seconds": 0.159825,
       "within_one_second": true
     },
     {
       "request": 75,
       "success": true,
-      "seconds": 0.125772,
+      "seconds": 0.167633,
       "within_one_second": true
     },
     {
       "request": 76,
       "success": true,
-      "seconds": 0.172853,
+      "seconds": 0.168076,
       "within_one_second": true
     },
     {
       "request": 77,
       "success": true,
-      "seconds": 0.055133,
+      "seconds": 0.146341,
       "within_one_second": true
     },
     {
       "request": 78,
       "success": true,
-      "seconds": 1.486833,
-      "within_one_second": false
+      "seconds": 0.146116,
+      "within_one_second": true
     },
     {
       "request": 79,
       "success": true,
-      "seconds": 0.05371,
+      "seconds": 0.150813,
       "within_one_second": true
     },
     {
       "request": 80,
       "success": true,
-      "seconds": 2.142627,
-      "within_one_second": false
+      "seconds": 0.150397,
+      "within_one_second": true
     },
     {
       "request": 81,
       "success": true,
-      "seconds": 0.05735,
+      "seconds": 0.154505,
       "within_one_second": true
     },
     {
       "request": 82,
       "success": true,
-      "seconds": 0.054232,
+      "seconds": 0.152852,
       "within_one_second": true
     },
     {
       "request": 83,
       "success": true,
-      "seconds": 0.053916,
+      "seconds": 0.150323,
       "within_one_second": true
     },
     {
       "request": 84,
       "success": true,
-      "seconds": 0.11533,
+      "seconds": 0.155184,
       "within_one_second": true
     },
     {
       "request": 85,
       "success": true,
-      "seconds": 0.12251,
+      "seconds": 0.155966,
       "within_one_second": true
     },
     {
       "request": 86,
       "success": true,
-      "seconds": 1.166583,
-      "within_one_second": false
+      "seconds": 0.156296,
+      "within_one_second": true
     },
     {
       "request": 87,
       "success": true,
-      "seconds": 0.053334,
+      "seconds": 0.158385,
       "within_one_second": true
     },
     {
       "request": 88,
       "success": true,
-      "seconds": 0.053887,
+      "seconds": 0.152005,
       "within_one_second": true
     },
     {
       "request": 89,
       "success": true,
-      "seconds": 1.261745,
-      "within_one_second": false
+      "seconds": 0.14881,
+      "within_one_second": true
     },
     {
       "request": 90,
       "success": true,
-      "seconds": 0.123007,
+      "seconds": 0.136622,
       "within_one_second": true
     },
     {
       "request": 91,
       "success": true,
-      "seconds": 0.114901,
+      "seconds": 0.147904,
       "within_one_second": true
     },
     {
       "request": 92,
       "success": true,
-      "seconds": 0.125255,
+      "seconds": 0.136157,
       "within_one_second": true
     },
     {
       "request": 93,
       "success": true,
-      "seconds": 0.128264,
+      "seconds": 0.151579,
       "within_one_second": true
     },
     {
       "request": 94,
       "success": true,
-      "seconds": 0.123899,
+      "seconds": 0.138166,
       "within_one_second": true
     },
     {
       "request": 95,
       "success": true,
-      "seconds": 0.945592,
+      "seconds": 0.143748,
       "within_one_second": true
     },
     {
       "request": 96,
       "success": true,
-      "seconds": 0.126208,
+      "seconds": 0.143738,
       "within_one_second": true
     },
     {
       "request": 97,
       "success": true,
-      "seconds": 0.125086,
+      "seconds": 0.13273,
       "within_one_second": true
     },
     {
       "request": 98,
       "success": true,
-      "seconds": 0.12309,
+      "seconds": 0.135472,
       "within_one_second": true
     },
     {
       "request": 99,
       "success": true,
-      "seconds": 0.12695,
+      "seconds": 0.13932,
       "within_one_second": true
     },
     {
       "request": 100,
       "success": true,
-      "seconds": 0.122757,
+      "seconds": 0.132874,
       "within_one_second": true
     }
   ]

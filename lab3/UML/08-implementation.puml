@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+title 实验三实现结构与事务边界
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor #FCFDFB
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam componentBackgroundColor #EDF6F2
+skinparam componentBorderColor #32685A
+top to bottom direction
+[浏览器四角色界面\nweb/app.js] as UI
+[HTTP适配与会话Cookie\nticketing/server.py] as HTTP
+[应用服务 TicketService\n身份/角色/归属/场次授权] as Service
+database "SQLite数据库\ndatabase.py" as DB
+[30秒维护任务\nrun.py] as Tick
+[隔离测试\nunittest / 浏览器 / HTTP基准] as Test
+UI --> HTTP : 同源JSON请求
+HTTP --> Service : 白名单命令与身份令牌
+Service --> DB : 每请求独立连接
+Tick --> Service : 到期处理
+Test ..> Service : 真实数据库/时钟/故障
+Test ..> HTTP : Cookie/越权/端到端
+note right of Service
+活动查询：BEGIN只读快照，入口按结束时间筛选。
+业务写入：BEGIN IMMEDIATE统一协调。
+报名/取消/递补/检票/活动取消原子提交。
+业务拒绝回滚SAVEPOINT，独立记录拒绝结果。
+技术错误回滚整个事务，另存失败审计。
+end note
+note bottom of DB
+User(单角色) / Event / Session / TicketType
+Registration + 内嵌Credential / SessionGrant
+Review / CheckIn / Notification / AuditLog / IdempotencyResult
+外键：票种与场次匹配。
+条件唯一：同用户同场次有效报名(含候补/签到)。
+唯一：成功检票以报名ID为主键。
+幂等：用户+请求键唯一，绑定报名参数与首次响应。
+end note
+legend bottom
+实现假设：免费票；按票种容量与FIFO候补；[开放,截止)。
+发布内容修改进入复审，暂停报名/递补/检票。
+检票[场次开始,结束)；取消活动也终止候补。
+01-07为实验二设计基线，未确认细节按本图及实现说明选择。
+以上实现假设不代表甲方新增确认；本机单体，不是生产多机服务。
+endlegend
+@enduml

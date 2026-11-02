@@ -119,7 +119,8 @@ class TicketService:
         actor = None
         db = connect(self.path)
         try:
-            db.execute("BEGIN IMMEDIATE")
+            # Activity discovery is a read snapshot, not a global expiry writer.
+            db.execute("BEGIN" if action == "events" else "BEGIN IMMEDIATE")
             if action == "login":
                 result = self._login(db, data)
             elif action == "signup":
@@ -150,7 +151,8 @@ class TicketService:
                     "deliver": self._deliver,
                 }
                 require(action in actions, "未知操作", 404)
-                self._expire(db)
+                if action != "events":
+                    self._expire(db)
                 # Expiration survives a rejected business command.
                 db.execute("SAVEPOINT business")
                 try:
@@ -241,6 +243,8 @@ class TicketService:
         clauses, values = [], []
         if actor["role"] in ("participant", "checker"):
             clauses.append("e.status='published'")
+            clauses.append("EXISTS (SELECT 1 FROM sessions s WHERE s.event_id=e.id AND s.ends>?)")
+            values.append(self.clock())
         elif actor["role"] == "organizer":
             clauses.append("e.organizer_id=?")
             values.append(actor["id"])

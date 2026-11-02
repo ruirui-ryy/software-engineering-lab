@@ -1,0 +1,51 @@
+{
+  "method": "物理非空非纯注释行，Python另排除模块/类/函数文档字符串；不含测试、工具、报告、依赖和自动GUI代码。SQL表结构为手写源代码，计入所在Python文件。CSS按实际物理行计数。",
+  "files": [
+    {
+      "path": "code/run.py",
+      "physical_lines": 49,
+      "effective_lines": 40
+    },
+    {
+      "path": "code/ticketing/__init__.py",
+      "physical_lines": 1,
+      "effective_lines": 0
+    },
+    {
+      "path": "code/ticketing/database.py",
+      "physical_lines": 109,
+      "effective_lines": 97
+    },
+    {
+      "path": "code/ticketing/seed.py",
+      "physical_lines": 67,
+      "effective_lines": 61
+    },
+    {
+      "path": "code/ticketing/server.py",
+      "physical_lines": 105,
+      "effective_lines": 88
+    },
+    {
+      "path": "code/ticketing/service.py",
+      "physical_lines": 730,
+      "effective_lines": 659
+    },
+    {
+      "path": "code/web/app.js",
+      "physical_lines": 700,
+      "effective_lines": 671
+    },
+    {
+      "path": "code/web/index.html",
+      "physical_lines": 38,
+      "effective_lines": 38
+    },
+    {
+      "path": "code/web/style.css",
+      "physical_lines": 568,
+      "effective_lines": 565
+    }
+  ],
+  "total_effective_lines": 2219
+}

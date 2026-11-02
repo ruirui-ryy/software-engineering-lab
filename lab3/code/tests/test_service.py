@@ -2,6 +2,7 @@
 
 import csv
 import io
+import sqlite3
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -448,6 +449,103 @@ class ServiceTests(unittest.TestCase):
         )
         self.assertEqual(self.success(self.call("p0", "events", city="北京"))["events"], [])
         self.assertEqual(self.call("p0", "__dict__")["status"], 404)
+
+    def test_discovery_hides_finished_events_before_maintenance(self):
+        self.now = 1300
+        self.assertEqual(self.success(self.call("p0", "events"))["events"], [])
+        # A read must not need the expiry writer to prevent expired discovery.
+        self.assertEqual(
+            self.scalar("SELECT status FROM events WHERE id=?", (self.event,)), "published"
+        )
+        self.service.maintain()
+        self.assertEqual(
+            self.scalar("SELECT status FROM events WHERE id=?", (self.event,)), "ended"
+        )
+
+    def test_same_request_concurrent_retries(self):
+        with ThreadPoolExecutor(max_workers=20) as pool:
+            results = list(pool.map(lambda _: self.register(), range(20)))
+        self.assertTrue(all(result == results[0] for result in results))
+        self.assertEqual(self.scalar("SELECT count(*) FROM registrations"), 1)
+        self.assertEqual(self.scalar("SELECT count(*) FROM notifications"), 1)
+
+    def test_cancel_event_races_checkin(self):
+        registration = self.success(self.register())["registration"]
+        self.now = 1200
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            check = pool.submit(
+                self.call, "check", "checkin", credential=registration["credential"]
+            )
+            cancel = pool.submit(self.call, "admin", "cancel_event", id=self.event)
+            checked, cancelled = check.result(), cancel.result()
+        self.success(cancelled)
+        status = self.scalar("SELECT status FROM registrations")
+        self.assertIn(status, ("checked", "event_cancelled"))
+        self.assertEqual(self.scalar("SELECT count(*) FROM checkins"), int(checked["ok"]))
+        self.assertFalse(self.call("check", "checkin", credential=registration["credential"])["ok"])
+
+    def test_cancel_event_races_release_and_promotion(self):
+        registration = self.success(self.register())["registration"]
+        self.success(self.register("p1"))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            release = pool.submit(self.call, "p0", "cancel_registration", id=registration["id"])
+            cancel = pool.submit(self.call, "admin", "cancel_event", id=self.event)
+            release.result()
+            self.success(cancel.result())
+        self.assertEqual(
+            self.scalar(
+                "SELECT count(*) FROM registrations WHERE status IN ('waiting','registered')"
+            ),
+            0,
+        )
+
+    def test_database_abort_rolls_back_registration(self):
+        with closing(connect(self.path)) as db:
+            db.execute(
+                "CREATE TRIGGER fail_notice BEFORE INSERT ON notifications "
+                "BEGIN SELECT RAISE(ABORT,'simulated disk write failure'); END"
+            )
+        self.assertEqual(self.register()["status"], 500)
+        self.assertEqual(self.scalar("SELECT count(*) FROM registrations"), 0)
+        self.assertEqual(self.scalar("SELECT count(*) FROM idempotency"), 0)
+
+    def test_database_abort_rolls_back_cancel_promotion_and_checkin(self):
+        registered = self.success(self.register())["registration"]
+        waiting = self.success(self.register("p1"))["registration"]
+        for blocked_status in ("cancelled", "registered", "checked"):
+            with self.subTest(blocked_status=blocked_status):
+                with closing(connect(self.path)) as db:
+                    db.execute("DROP TRIGGER IF EXISTS fail_update")
+                    db.execute(
+                        f"CREATE TRIGGER fail_update BEFORE UPDATE ON registrations "
+                        f"WHEN NEW.status='{blocked_status}' "
+                        "BEGIN SELECT RAISE(ABORT,'simulated write failure'); END"
+                    )
+                if blocked_status == "checked":
+                    self.now = 1200
+                    result = self.call("check", "checkin", credential=registered["credential"])
+                else:
+                    result = self.call("p0", "cancel_registration", id=registered["id"])
+                self.assertEqual(result["status"], 500)
+                self.assertEqual(
+                    self.scalar("SELECT status FROM registrations WHERE id=?", (registered["id"],)),
+                    "registered",
+                )
+                self.assertEqual(
+                    self.scalar("SELECT status FROM registrations WHERE id=?", (waiting["id"],)),
+                    "waiting",  # technical rollback restores the entire pre-call snapshot
+                )
+                self.assertEqual(self.scalar("SELECT count(*) FROM checkins"), 0)
+
+    def test_database_rejects_ticket_session_mismatch(self):
+        _, second_session, _ = self.new_event()
+        with closing(connect(self.path)) as db:
+            with self.assertRaises(sqlite3.IntegrityError):
+                db.execute(
+                    "INSERT INTO registrations(user_id,session_id,ticket_id,status,credential,created) "
+                    "VALUES(1,?,?,'registered','bad-ref',1000)",
+                    (second_session, self.ticket),
+                )
 
 
 if __name__ == "__main__":
