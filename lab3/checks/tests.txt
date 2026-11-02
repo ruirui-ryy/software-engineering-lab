@@ -1,0 +1,42 @@
+test_cookie_login_logout_and_server_authorization (test_http.HttpTests.test_cookie_login_logout_and_server_authorization) ... 127.0.0.1 - - [02/Nov/2026 13:02:25] "POST /api HTTP/1.1" 200 -
+127.0.0.1 - - [02/Nov/2026 13:02:25] "POST /api HTTP/1.1" 200 -
+127.0.0.1 - - [02/Nov/2026 13:02:25] "POST /api HTTP/1.1" 200 -
+127.0.0.1 - - [02/Nov/2026 13:02:25] "POST /api HTTP/1.1" 403 -
+127.0.0.1 - - [02/Nov/2026 13:02:25] "POST /api HTTP/1.1" 200 -
+127.0.0.1 - - [02/Nov/2026 13:02:25] "POST /api HTTP/1.1" 401 -
+ok
+test_csrf_host_malformed_and_static_allowlist (test_http.HttpTests.test_csrf_host_malformed_and_static_allowlist) ... 127.0.0.1 - - [02/Nov/2026 13:02:26] "POST /api HTTP/1.1" 403 -
+127.0.0.1 - - [02/Nov/2026 13:02:26] "POST /api HTTP/1.1" 403 -
+127.0.0.1 - - [02/Nov/2026 13:02:26] "POST /api HTTP/1.1" 403 -
+127.0.0.1 - - [02/Nov/2026 13:02:26] "POST /api HTTP/1.1" 400 -
+127.0.0.1 - - [02/Nov/2026 13:02:26] "POST /api HTTP/1.1" 400 -
+127.0.0.1 - - [02/Nov/2026 13:02:26] "GET /../ticketing/database.py HTTP/1.1" 404 -
+127.0.0.1 - - [02/Nov/2026 13:02:26] "GET / HTTP/1.1" 200 -
+ok
+test_absence_and_attendance (test_service.ServiceTests.test_absence_and_attendance) ... ok
+test_cancel_and_promotion_faults_rollback_together (test_service.ServiceTests.test_cancel_and_promotion_faults_rollback_together) ... ok
+test_cancel_event_preserves_checkin (test_service.ServiceTests.test_cancel_event_preserves_checkin) ... ok
+test_cancel_event_races_registration (test_service.ServiceTests.test_cancel_event_races_registration) ... ok
+test_capacity_floor_and_new_places_promote_on_review (test_service.ServiceTests.test_capacity_floor_and_new_places_promote_on_review) ... ok
+test_checkin_fault_rolls_back_both_records (test_service.ServiceTests.test_checkin_fault_rolls_back_both_records) ... ok
+test_checkin_permissions_window_and_idempotency (test_service.ServiceTests.test_checkin_permissions_window_and_idempotency) ... ok
+test_event_cancel_fault_rolls_back (test_service.ServiceTests.test_event_cancel_fault_rolls_back) ... ok
+test_fifo_promotion_and_deadline (test_service.ServiceTests.test_fifo_promotion_and_deadline) ... ok
+test_filtered_csv_and_export_failure (test_service.ServiceTests.test_filtered_csv_and_export_failure) ... ok
+test_idempotency_and_changed_payload (test_service.ServiceTests.test_idempotency_and_changed_payload) ... ok
+test_invalid_registration_states_cannot_checkin (test_service.ServiceTests.test_invalid_registration_states_cannot_checkin) ... ok
+test_just_before_and_exact_open_and_close (test_service.ServiceTests.test_just_before_and_exact_open_and_close) ... ok
+test_login_signup_expiry_logout_and_restart (test_service.ServiceTests.test_login_signup_expiry_logout_and_restart) ... ok
+test_notification_failure_does_not_rollback_registration (test_service.ServiceTests.test_notification_failure_does_not_rollback_registration) ... ok
+test_ownership_and_role_checks (test_service.ServiceTests.test_ownership_and_role_checks) ... ok
+test_registration_fault_rolls_back_and_retry_succeeds (test_service.ServiceTests.test_registration_fault_rolls_back_and_retry_succeeds) ... ok
+test_rejected_request_is_cached (test_service.ServiceTests.test_rejected_request_is_cached) ... ok
+test_review_rejection_reapproval_and_pause (test_service.ServiceTests.test_review_rejection_reapproval_and_pause) ... ok
+test_same_person_concurrent_distinct_keys (test_service.ServiceTests.test_same_person_concurrent_distinct_keys) ... ok
+test_search_combination_and_unknown_action (test_service.ServiceTests.test_search_combination_and_unknown_action) ... ok
+test_twenty_people_compete_for_last_place (test_service.ServiceTests.test_twenty_people_compete_for_last_place) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 5.373s
+
+OK

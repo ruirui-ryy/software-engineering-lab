@@ -1,0 +1,33 @@
+{
+  "steps": [
+    "登录页可用",
+    "参与者真实报名",
+    "刷新后会话与报名持久化",
+    "满额候补",
+    "本人取消报名",
+    "FIFO候补自动递补",
+    "通知失败与补发",
+    "筛选名单与完整CSV下载",
+    "界面创建草稿、场次、票种并提交审核",
+    "管理员审核发布",
+    "平台汇总和操作日志筛选",
+    "授权检票及重复检票不计数",
+    "未授权检票被服务端拒绝",
+    "无浏览器脚本异常，窄屏检查"
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-login.png",
+    "02-events.png",
+    "03-credential.png",
+    "04-promoted.png",
+    "05-notifications.png",
+    "06-organizer.png",
+    "07-roster.png",
+    "08-review.png",
+    "09-summary.png",
+    "10-logs.png",
+    "11-checkin.png",
+    "12-mobile-checkin.png"
+  ]
+}

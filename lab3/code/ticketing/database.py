@@ -1,12 +1,11 @@
 """SQLite schema, connection and password primitives."""
 
 import hashlib
-from contextlib import closing
 import hmac
 import secrets
 import sqlite3
+from contextlib import closing
 from pathlib import Path
-
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
