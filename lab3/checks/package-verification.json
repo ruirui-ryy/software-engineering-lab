@@ -1,7 +1,7 @@
 {
   "archive": "实验3_241870077_张辰曦.zip",
-  "sha256": "0fc5cc6f19acb47a5759effc58cb6a94f257e2ede85e0b294467687ac31daaa0",
-  "bytes": 925537,
+  "sha256": "9e08940044404af8360190a727f89632f9707df69fe659fbf9381e532cffbd6e",
+  "bytes": 820520,
   "members": 45,
   "pdf_pages": 6,
   "uml_pairs": 8,
@@ -12,5 +12,6 @@
     "caches",
     "third-party dependencies",
     "renderers"
-  ]
+  ],
+  "report_revision": "2026-11-04：仅更新报告及其清单哈希；包内软件源码与此前验证版本逐字节一致。"
 }
