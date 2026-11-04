@@ -5,3 +5,5 @@ data/
 dist/
 report/assets/
 report/qa/
+/planning/
+/*.zip
