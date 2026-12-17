@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+project/data/
+*.zip
+test/fuzz/out/
+test/fuzz/ticket_parser
+test/fuzz/ticket_parser_asan

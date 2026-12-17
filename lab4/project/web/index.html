@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>集会 · 活动票务与报名</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="/">集会<span>CAMPUS TOGETHER</span></a>
+      <p class="aside-note">让每一次相聚<br />都有序发生。</p>
+      <nav id="nav" aria-label="主导航"></nav>
+      <div class="aside-bottom">
+        <span class="live-dot"></span>本机持久化运行<br /><small
+          >活动票务与报名系统 · 实验三</small
+        >
+      </div>
+    </aside>
+    <main>
+      <header>
+        <span>校园生活 / 活动服务</span>
+        <div id="identity">欢迎来到集会</div>
+      </header>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+      <section id="content"></section>
+      <footer>张辰曦 · 241870077 <span>软件工程实验 / 2026</span></footer>
+    </main>
+    <dialog id="editor">
+      <div class="dialog-head">
+        <h2 id="dialog-title">编辑</h2>
+        <button id="close-dialog" class="ghost" aria-label="关闭">关闭</button>
+      </div>
+      <form id="edit-form"></form>
+    </dialog>
+  </body>
+</html>
