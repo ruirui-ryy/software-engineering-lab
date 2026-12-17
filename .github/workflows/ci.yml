@@ -36,4 +36,4 @@ jobs:
       - name: Run pytest with branch coverage
         working-directory: lab4/project
         run: |
-          pytest -v --cov=ticketing --cov-branch --cov-report=term-missing --cov-fail-under=80
+          python -m pytest -v --cov=ticketing --cov-branch --cov-report=term-missing --cov-fail-under=80
